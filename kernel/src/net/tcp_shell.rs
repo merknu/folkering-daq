@@ -1,6 +1,7 @@
 //! TCP Remote Shell for Folkering DAQ — port 2222.
 //!
-//! Plaintext shell for remote inspection and control. Commands:
+//! Built only with the `remote-shell` feature: it is plaintext and has no login,
+//! so anyone who can reach the port can use it. Lab networks only. Commands:
 //! help, ps, uptime, mem, net, daq status, daq start/stop, ping
 
 use smoltcp::socket::tcp;

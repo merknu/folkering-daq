@@ -43,6 +43,7 @@ default-features = false
 default = ["qemu-virt"]   # Default to QEMU for development
 pi5 = []                   # Raspberry Pi 5 (BCM2712 + RP1)
 qemu-virt = []             # QEMU aarch64 virt machine
+remote-shell = []          # Plaintext TCP shell on port 2222, no login. Lab networks only.
 
 [profile.dev]
 panic = "abort"

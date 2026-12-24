@@ -31,6 +31,9 @@ rustup toolchain install nightly-2026-01-20 \
 cargo build --release --features pi5 --no-default-features
 ```
 
+The TCP shell on port 2222 is off by default, because it has no login. To build it in on a lab
+network you trust, use `--features pi5,remote-shell`.
+
 ### 2. Prepare the SD card
 
 Format a microSD card with a FAT32 boot partition, then copy:

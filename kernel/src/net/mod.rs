@@ -9,6 +9,7 @@
 pub mod socket;
 pub mod mdns;
 pub mod websocket;
+#[cfg(feature = "remote-shell")]
 pub mod tcp_shell;
 
 use smoltcp::iface::{Config, Interface, SocketHandle, SocketSet};
@@ -178,11 +179,12 @@ pub fn init() {
         WS_UPGRADED = false;
     }
 
-    // Initialize TCP remote shell on port 2222
+    // The remote shell has no login, so only a build that asks for it opens the port.
+    #[cfg(feature = "remote-shell")]
     unsafe { tcp_shell::init(SOCKETS.as_mut().unwrap()); }
 
     NET_READY.store(true, Ordering::SeqCst);
-    crate::kprintln!("  NET: stack ready, TCP :7420 + UDP :5353 + TCP :2222 shell");
+    crate::kprintln!("  NET: stack ready, TCP :7420 + UDP :5353");
 }
 
 /// Poll network — call from main loop
@@ -203,7 +205,7 @@ pub fn poll() {
         // Handle openDAQ TCP connections
         handle_opendaq_tcp(sockets);
 
-        // TCP remote shell
+        #[cfg(feature = "remote-shell")]
         tcp_shell::poll(sockets);
     }
 }
